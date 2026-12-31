@@ -1,0 +1,27 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+server/data/
+server/uploads/
+*.sqlite*
+test-results/
+playwright-report/
+*.log
+
+server/storage.json
+# Runtime data, backups and deployment secrets
+*.db
+*.db-*
+*.sqlite3*
+uploads/
+neev-data/
+backups/
+storage.json
+*.pem
+*.key
+*.p12
+*.pfx
+.DS_Store
+Thumbs.db

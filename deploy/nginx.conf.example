@@ -1,0 +1,40 @@
+# Include within your nginx http block after installing your TLS certificate.
+# Keep buyer tokens out of request logs and upstream analytics.
+log_format neev '$request_method $status $body_bytes_sent $request_time';
+limit_req_zone $binary_remote_addr zone=neev_media:10m rate=35r/s;
+upstream neev_files {
+    least_conn;
+    server 127.0.0.1:4100;
+    # Uncomment after starting npm run reader on the same host
+    # server 127.0.0.1:4101 max_fails=2 fail_timeout=10s;
+}
+server {
+    listen 443 ssl;
+    server_name office.example.com admin.office.example.com;
+    ssl_certificate /etc/nginx/certs/fullchain.pem;
+    ssl_certificate_key /etc/nginx/certs/privkey.pem;
+    access_log /var/log/nginx/neev.log neev;
+    client_max_body_size 51m;
+    gzip on;
+    gzip_types text/css application/javascript application/json;
+    location /uploads/ {
+        limit_req zone=neev_media burst=60 nodelay;
+        limit_req_status 429;
+        proxy_pass http://neev_files;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_next_upstream error timeout http_503;
+        proxy_next_upstream_tries 2;
+        proxy_read_timeout 150s;
+    }
+    location / {
+        proxy_pass http://127.0.0.1:4100;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_read_timeout 230s;
+        # Express disables response buffering on /api/events via X-Accel-Buffering.
+    }
+}

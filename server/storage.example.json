@@ -1,0 +1,7 @@
+{
+  "cloudA": {"type":"cloudinary","cloudName":"YOUR_CLOUD_NAME","apiKey":"YOUR_API_KEY","apiSecret":"YOUR_API_SECRET"},
+  "cloudB": {"type":"cloudinary","cloudName":"A_DIFFERENT_CLOUD","apiKey":"SECOND_KEY","apiSecret":"SECOND_SECRET"},
+  "awsIndia": {"type":"s3","region":"ap-south-1","bucket":"YOUR_PRIVATE_BUCKET","accessKeyId":"YOUR_ACCESS_KEY","secretAccessKey":"YOUR_SECRET"},
+  "r2India": {"type":"r2","accountId":"YOUR_32_HEX_ACCOUNT_ID","bucket":"YOUR_PRIVATE_BUCKET","accessKeyId":"YOUR_ACCESS_KEY","secretAccessKey":"YOUR_SECRET"},
+  "secondaryDisk": {"type":"folder","directory":"./data/secondary"}
+}

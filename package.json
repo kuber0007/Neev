@@ -1,0 +1,37 @@
+{
+  "name": "neev-property",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5180",
+    "build": "vite build",
+    "preview": "npm start",
+    "reader": "node server/src/reader.js",
+    "start": "node server/src/index.js",
+    "setup": "npm ci && npm ci --prefix server",
+    "test": "node --test tests/flows.test.js tests/offices.test.js tests/cloud-video.test.js",
+    "test:browser": "playwright test",
+    "check": "npm run build && npm test && npm run test:browser",
+    "demo": "node demo.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^6.0.2",
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.1",
+    "framer-motion": "^12.23.24",
+    "lucide-react": "^0.544.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/vite": "^4.1.13",
+    "@vitejs/plugin-react": "^5.0.2",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.1.13",
+    "vite": "^7.1.7"
+  },
+  "engines": {
+    "node": ">=24.14.0"
+  }
+}
